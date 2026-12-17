@@ -67,6 +67,7 @@ export default function ProductCard({ product, onSelectDetail }) {
       maxPrice = basePrice + maxDelta;
     }
   }
+  const hasPriceRange = minPrice !== maxPrice;
   const connectionGroup =
     optionGroups.find((g) => g.slug === 'conexion') ||
     optionGroups.find((g) => g.slug !== 'tamano') ||
@@ -76,13 +77,12 @@ export default function ProductCard({ product, onSelectDetail }) {
   const sizeOptions = Array.isArray(sizeGroup?.options) ? sizeGroup.options : [];
   const [selectedSizeSlug, setSelectedSizeSlug] = useState(() => {
     const firstAvailable = sizeOptions.find((o) => o.in_stock);
-    return (firstAvailable || sizeOptions[0] || {}).slug || null;
+    return firstAvailable ? firstAvailable.slug : null;
   });
 
   const selectedSizeOption =
-    sizeOptions.find((o) => o.slug === selectedSizeSlug) ||
+    sizeOptions.find((o) => o.slug === selectedSizeSlug && o.in_stock) ||
     sizeOptions.find((o) => o.in_stock) ||
-    sizeOptions[0] ||
     null;
 
   const effectivePrice = selectedSizeOption
@@ -120,7 +120,6 @@ export default function ProductCard({ product, onSelectDetail }) {
     ? `Desde ${formatCOP(minPrice)} COP`
     : `${formatCOP(minPrice)} COP`;
 
-  const hasPriceRange = minPrice !== maxPrice;
   const handleLinkClick = (e, path) => {
     // Si el usuario hace click normal izquierdo sin Ctrl ni Cmd, prevenimos navegación completa
     if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
@@ -255,7 +254,7 @@ export default function ProductCard({ product, onSelectDetail }) {
 
         {/* Acciones flotantes al pasar el cursor */}
         <div className="hidden sm:flex absolute inset-x-3 bottom-7 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col gap-1.5 z-20">
-          {!hasOptions && (
+          {(!hasOptions || (sizeOptions.length > 0 && !connectionGroup && Boolean(selectedSizeOption))) && (
             <button
               type="button"
               onClick={handleAddToCart}

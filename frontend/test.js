@@ -388,6 +388,8 @@ console.log('Verifying 025-tamanos-seleccionables-en-card requirements...');
 
 assert(productCardContent.includes('selectedSizeSlug'), 'R1 (025): ProductCard.jsx must manage selectedSizeSlug state');
 assert(productCardContent.includes('aria-pressed'), 'R1 (025): ProductCard.jsx size buttons must expose aria-pressed');
+assert(productCardContent.indexOf('const hasPriceRange') < productCardContent.indexOf('const displayPriceText'), 'R3 (025): hasPriceRange must be declared before displayPriceText (no TDZ)');
+assert(productCardContent.includes('Boolean(selectedSizeOption)'), 'R2 (025): ProductCard.jsx must allow + Añadir a la Bolsa when size option is selected');
 assert(productCardContent.includes('effectiveDimensions'), 'R2 (025): ProductCard.jsx must compute effectiveDimensions for selected size');
 assert(productCardContent.includes('selectedOptionsPayload'), 'R2 (025): ProductCard.jsx must pass selectedOptionsPayload to addToCart');
 
