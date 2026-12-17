@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { siteConfig } from '../config/site.js';
 import { products as officialProducts } from '../data/luminaProducts.js';
 import ProductCard, { formatCOP } from '../components/ProductCard.jsx';
@@ -20,12 +20,43 @@ export function resolveGalleryUrl(img, product) {
   return img;
 }
 
+export function buildGalleryImages(product, fallbackImage = FALLBACK_IMAGE) {
+  if (!product) return [];
+  const rawList =
+    Array.isArray(product.images) && product.images.length > 0
+      ? product.images
+      : [product.image_url || product.alternativeImage || product.image || fallbackImage];
+
+  const list = [];
+  const seen = new Set();
+
+  const primaryCover = resolveGalleryUrl(
+    product.image_url || product.alternativeImage || product.image,
+    product
+  );
+  if (primaryCover) {
+    seen.add(primaryCover);
+    list.push(primaryCover);
+  }
+
+  for (const rawImg of rawList) {
+    const resolved = resolveGalleryUrl(rawImg, product);
+    if (resolved && !seen.has(resolved)) {
+      seen.add(resolved);
+      list.push(resolved);
+    }
+  }
+
+  return list.length > 0 ? list : [fallbackImage];
+}
+
 export default function ProductDetailPage({ slug, onNavigate }) {
   const { addToCart } = useCart();
   const [product, setProduct] = useState(() => {
     return officialProducts.find((p) => p.slug === slug) || null;
   });
   const [activeImage, setActiveImage] = useState('');
+  const galleryRef = useRef(null);
   const [quantity, setQuantity] = useState(1);
   const [selectedOptionsByGroup, setSelectedOptionsByGroup] = useState({});
   const [loading, setLoading] = useState(!product);
@@ -146,34 +177,37 @@ export default function ProductDetailPage({ slug, onNavigate }) {
   }
 
   // Construir la lista única y sin duplicados de imágenes reales resueltas
-  const galleryImages = React.useMemo(() => {
-    if (!product) return [];
-    const rawList = Array.isArray(product.images) && product.images.length > 0
-      ? product.images
-      : [product.image_url || product.alternativeImage || product.image || FALLBACK_IMAGE];
+  const galleryImages = React.useMemo(
+    () => buildGalleryImages(product, FALLBACK_IMAGE),
+    [product]
+  );
 
-    const list = [];
-    const seen = new Set();
+  const activeIndex = Math.max(
+    0,
+    galleryImages.findIndex((img) => img === activeImage)
+  );
+  const currentDisplayImage = galleryImages[activeIndex] || galleryImages[0] || FALLBACK_IMAGE;
 
-    // La foto de portada seleccionada va de primera en la galería
-    const primaryCover = resolveGalleryUrl(product.image_url || product.alternativeImage || product.image, product);
-    if (primaryCover) {
-      seen.add(primaryCover);
-      list.push(primaryCover);
+  const scrollToGalleryIndex = (index) => {
+    if (galleryImages.length <= 1) return;
+    const bounded = (index + galleryImages.length) % galleryImages.length;
+    setActiveImage(galleryImages[bounded]);
+    if (galleryRef.current && galleryRef.current.clientWidth > 0) {
+      galleryRef.current.scrollTo({
+        left: bounded * galleryRef.current.clientWidth,
+        behavior: 'smooth',
+      });
     }
+  };
 
-    for (const rawImg of rawList) {
-      const resolved = resolveGalleryUrl(rawImg, product);
-      if (resolved && !seen.has(resolved)) {
-        seen.add(resolved);
-        list.push(resolved);
-      }
+  const handleGalleryScroll = (e) => {
+    const el = e.currentTarget;
+    if (!el || el.clientWidth <= 0) return;
+    const idx = Math.round(el.scrollLeft / el.clientWidth);
+    if (galleryImages[idx] && galleryImages[idx] !== currentDisplayImage) {
+      setActiveImage(galleryImages[idx]);
     }
-
-    return list;
-  }, [product]);
-
-  const currentDisplayImage = activeImage || (galleryImages.length > 0 ? galleryImages[0] : (product.image_url || FALLBACK_IMAGE));
+  };
 
   // Productos relacionados de la misma colección o categoría (excluyendo el actual)
   const relatedProducts = officialProducts
@@ -295,9 +329,9 @@ export default function ProductDetailPage({ slug, onNavigate }) {
           
           {/* Columna Izquierda: Galería e Imagen Principal */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="relative aspect-square bg-[#F7F6F3] border border-[#E8E6E1] rounded-2xl overflow-hidden shadow-sm flex items-center justify-center">
+            <div className="relative aspect-square bg-[#F7F6F3] border border-[#E8E6E1] rounded-2xl overflow-hidden shadow-sm group">
               {/* Badges superiores */}
-              <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
+              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 pointer-events-none">
                 <span className="px-3 py-1 bg-white/95 backdrop-blur-md rounded-full text-[10px] font-mono-tech uppercase tracking-wider text-[#121212] font-semibold shadow-sm">
                   {product.inStock ? 'En Stock' : 'Bajo Demanda'}
                 </span>
@@ -308,14 +342,50 @@ export default function ProductDetailPage({ slug, onNavigate }) {
                 )}
               </div>
 
-              <img
-                src={currentDisplayImage}
-                alt={product.name}
-                onError={(e) => {
-                  e.target.src = FALLBACK_IMAGE;
-                }}
-                className="w-full h-full object-cover object-center"
-              />
+              <div
+                ref={galleryRef}
+                onScroll={handleGalleryScroll}
+                className="w-full h-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                {galleryImages.map((resolvedImg, idx) => (
+                  <div key={resolvedImg + idx} className="w-full h-full shrink-0 snap-center">
+                    <img
+                      src={resolvedImg}
+                      alt={`${product.name} - Vista ${idx + 1}`}
+                      onError={(e) => {
+                        e.target.src = FALLBACK_IMAGE;
+                      }}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {galleryImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => scrollToGalleryIndex(activeIndex - 1)}
+                    aria-label="Imagen anterior"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#121212] border border-[#E8E6E1] shadow-md flex items-center justify-center transition-all"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToGalleryIndex(activeIndex + 1)}
+                    aria-label="Siguiente imagen"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#121212] border border-[#E8E6E1] shadow-md flex items-center justify-center transition-all"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Tira de Miniaturas si hay múltiples fotos */}
@@ -328,7 +398,7 @@ export default function ProductDetailPage({ slug, onNavigate }) {
                     <button
                       key={index}
                       type="button"
-                      onClick={() => setActiveImage(resolvedImg)}
+                      onClick={() => scrollToGalleryIndex(index)}
                       className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
                         isSelected
                           ? 'border-black ring-2 ring-black/20'

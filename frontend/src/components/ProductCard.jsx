@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext.jsx';
 import { siteConfig } from '../config/site.js';
+import { buildGalleryImages } from '../pages/ProductDetailPage.jsx';
 
 // Imagen de contingencia arquitectónica sobria
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80';
@@ -15,9 +16,10 @@ export function formatCOP(amount) {
 
 export default function ProductCard({ product, onSelectDetail }) {
   const { addToCart } = useCart();
-  const [imgSrc, setImgSrc] = useState(
-    product.image_url || product.alternativeImage || product.image || FALLBACK_IMAGE
-  );
+  const galleryImages = useMemo(() => buildGalleryImages(product, FALLBACK_IMAGE), [product]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [failedSrcs, setFailedSrcs] = useState({});
+  const galleryRef = useRef(null);
 
   const productUrl = `/product/${product.slug}`;
   const optionGroups = Array.isArray(product.option_groups) ? product.option_groups : [];
@@ -104,40 +106,103 @@ export default function ProductCard({ product, onSelectDetail }) {
     window.open(`https://wa.me/${wppNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
+  const scrollToImage = (e, nextIndex) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (galleryImages.length <= 1) return;
+    const bounded = (nextIndex + galleryImages.length) % galleryImages.length;
+    setActiveIndex(bounded);
+    if (galleryRef.current && galleryRef.current.clientWidth > 0) {
+      galleryRef.current.scrollTo({
+        left: bounded * galleryRef.current.clientWidth,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  const handleGalleryScroll = (e) => {
+    const el = e.currentTarget;
+    if (!el || el.clientWidth <= 0) return;
+    const idx = Math.round(el.scrollLeft / el.clientWidth);
+    if (idx !== activeIndex && idx >= 0 && idx < galleryImages.length) {
+      setActiveIndex(idx);
+    }
+  };
+
   return (
     <article
       className="group flex flex-col justify-between product-card bg-white border border-[#E8E6E1] hover:border-black/30 transition-all duration-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-md"
       data-slug={product.slug}
     >
-      {/* Contenedor de Imagen 1:1 Cuadrado limpio a sangre, inspirado en la proporción solicitada */}
-      <a
-        href={productUrl}
-        onClick={(e) => handleLinkClick(e, productUrl)}
-        className="block relative aspect-square w-full overflow-hidden bg-[#F7F6F3] cursor-pointer"
-        aria-label={`Ver detalles de ${product.name}`}
-      >
-        {/* Accesibilidad para lectores de pantalla sin superponer tags visuales sobre la foto */}
-        <span className="sr-only">{product.inStock ? 'En Stock' : 'Bajo Demanda'}</span>
+      {/* Contenedor de Imagen 1:1 Cuadrado con carrusel horizontal táctil y flechas */}
+      <div className="relative aspect-square w-full overflow-hidden bg-[#F7F6F3]">
+        <a
+          href={productUrl}
+          onClick={(e) => handleLinkClick(e, productUrl)}
+          className="block w-full h-full cursor-pointer"
+          aria-label={`Ver detalles de ${product.name}`}
+        >
+          {/* Accesibilidad para lectores de pantalla sin superponer tags visuales sobre la foto */}
+          <span className="sr-only">{product.inStock ? 'En Stock' : 'Bajo Demanda'}</span>
 
-        <img
-          src={imgSrc}
-          alt={product.name}
-          onError={() => setImgSrc(FALLBACK_IMAGE)}
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-          loading="lazy"
-        />
+          <div
+            ref={galleryRef}
+            onScroll={handleGalleryScroll}
+            className="w-full h-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            {galleryImages.map((src, idx) => (
+              <div key={src + idx} className="w-full h-full shrink-0 snap-center">
+                <img
+                  src={failedSrcs[src] ? FALLBACK_IMAGE : src}
+                  alt={idx === 0 ? product.name : `${product.name} - Vista ${idx + 1}`}
+                  onError={() => setFailedSrcs((prev) => ({ ...prev, [src]: true }))}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  loading={idx === 0 ? 'lazy' : 'lazy'}
+                />
+              </div>
+            ))}
+          </div>
+        </a>
 
-        {/* Acciones flotantes al pasar el cursor */}
-        <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-1.5 z-20">
-          {hasOptions ? (
+        {galleryImages.length > 1 && (
+          <>
             <button
               type="button"
-              onClick={(e) => handleLinkClick(e, productUrl)}
-              className="w-full py-2.5 bg-[#121212] text-white text-[10px] font-mono-tech tracking-[0.2em] uppercase hover:bg-black transition-colors shadow-md btn-choose-options"
+              onClick={(e) => scrollToImage(e, activeIndex - 1)}
+              aria-label="Imagen anterior"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#121212] border border-[#E8E6E1] shadow-sm flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
             >
-              Elegir opciones
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M15 19l-7-7 7-7" />
+              </svg>
             </button>
-          ) : (
+            <button
+              type="button"
+              onClick={(e) => scrollToImage(e, activeIndex + 1)}
+              aria-label="Siguiente imagen"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#121212] border border-[#E8E6E1] shadow-sm flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 pointer-events-none">
+              {galleryImages.map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === activeIndex ? 'w-4 bg-[#121212]' : 'w-1.5 bg-[#121212]/35'
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* Acciones flotantes al pasar el cursor */}
+        <div className="hidden sm:flex absolute inset-x-3 bottom-7 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col gap-1.5 z-20">
+          {!hasOptions && (
             <button
               type="button"
               onClick={handleAddToCart}
@@ -154,7 +219,7 @@ export default function ProductCard({ product, onSelectDetail }) {
             <span>WhatsApp</span>
           </button>
         </div>
-      </a>
+      </div>
 
       {/* Detalles del Producto sin selector de color */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
