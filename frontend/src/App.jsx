@@ -91,9 +91,6 @@ function NavbarContent({ currentView, onNavigate }) {
             <span className="text-lg sm:text-2xl font-serif-title tracking-[0.25em] font-medium text-[#121212]">
               {siteConfig.name.toUpperCase()}
             </span>
-            <span className="text-[8px] sm:text-[9px] font-mono-tech tracking-[0.35em] text-[#888884] uppercase -mt-0.5">
-              ESTUDIO DE ILUMINACIÓN
-            </span>
           </a>
 
           {/* Acciones Derecha: Instagram y Bolsa */}
@@ -266,7 +263,7 @@ function MainApp() {
               {siteConfig.name.toUpperCase()}
             </h3>
             <p className="text-xs text-[#888] font-light max-w-sm leading-relaxed">
-              Estudio de iluminación contemporánea. Piezas escultóricas con iluminación inalámbrica recargable diseñadas para transformar tus espacios.
+              Piezas escultóricas con iluminación inalámbrica recargable diseñadas para transformar tus espacios.
             </p>
             <span className="text-[11px] font-mono-tech text-[#AAA] block">Medellín, Colombia</span>
           </div>
@@ -311,7 +308,7 @@ function MainApp() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-[11px] font-mono-tech tracking-[0.2em] uppercase text-[#AAA]">ESTUDIO DE ILUMINACIÓN</h4>
+            <h4 className="text-[11px] font-mono-tech tracking-[0.2em] uppercase text-[#AAA]">NUESTRAS PIEZAS</h4>
             <ul className="text-xs space-y-2 text-[#777] font-light">
               <li>Piezas escultóricas de mesa</li>
               <li>Bombillo inalámbrico recargable incluido</li>
@@ -348,7 +345,7 @@ function MainApp() {
 
         <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono-tech text-[#666] tracking-wider uppercase gap-4">
           <span>&copy; {new Date().getFullYear()} Lumina Lab Colombia. Todos los derechos reservados.</span>
-          <span>Estudio de Iluminación • Medellín, Colombia</span>
+          <span>Medellín, Colombia</span>
         </div>
       </footer>
 

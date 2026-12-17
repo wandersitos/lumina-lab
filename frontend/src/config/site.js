@@ -4,8 +4,8 @@
  */
 export const siteConfig = {
   name: 'Lumina Lab',
-  tagline: 'Estudio de Iluminación contemporánea de formas escultóricas',
-  description: 'Lumina Lab — Estudio de Iluminación. Lámparas de diseño contemporáneo y formas escultóricas con iluminación inalámbrica recargable.',
+  tagline: 'Iluminación contemporánea de formas escultóricas',
+  description: 'Lumina Lab — Lámparas de diseño contemporáneo y formas escultóricas con iluminación inalámbrica recargable.',
   colors: {
     primary: '#E07A5F',     // Terracota / luz cálida
     secondary: '#3D405B',   // Azul noche elegante

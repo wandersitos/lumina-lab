@@ -115,8 +115,8 @@ assert(indexCssContent.includes('backdrop-filter') && indexCssContent.includes('
 assert(indexCssContent.includes('--color-primary: #E07A5F') || indexCssContent.includes('#E07A5F'), 'R1 (008): index.css must define warm terracotta primary color');
 assert(indexCssContent.includes('16px'), 'R1 (008): index.css must include 16px soft border-radius scale');
 
-// R1-R3 (015-home-estudio-iluminacion): Navbar, Footer y Home Editorial Estudio de Iluminación
-assert(appContent.includes('ESTUDIO DE ILUMINACIÓN') || appContent.includes('Estudio de Iluminación'), 'R3 (015): App.jsx must brand as Estudio de Iluminación');
+// R1-R3 (015-home-estudio-iluminacion): Navbar, Footer y Home Editorial sin "Estudio de Iluminación"
+assert(!appContent.includes('ESTUDIO DE ILUMINACIÓN') && !appContent.includes('Estudio de Iluminación') && !appContent.includes('Estudio de iluminación'), 'App.jsx must not mention Estudio de Iluminación');
 assert(!appContent.includes('EDICIONES 3D LIMITADAS'), 'R3 (015): App.jsx topbar must not mention EDICIONES 3D LIMITADAS');
 assert(!appContent.includes('STUDIO • 3D LIGHTING'), 'R3 (015): App.jsx navbar must not mention STUDIO • 3D LIGHTING');
 assert(appContent.includes('<span>Carrito</span>'), 'R1 (019): App.jsx navbar must show Carrito button text');

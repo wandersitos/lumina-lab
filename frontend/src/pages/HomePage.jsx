@@ -76,7 +76,7 @@ export default function HomePage({ onNavigate }) {
         <div className="max-w-7xl mx-auto px-6 py-14 sm:py-20 lg:py-24 space-y-12">
           <div className="max-w-3xl space-y-6">
             <span className="inline-block text-[11px] font-mono-tech uppercase tracking-[0.28em] text-[#777]">
-              ESTUDIO DE ILUMINACIÓN • MEDELLÍN, COLOMBIA
+              MEDELLÍN, COLOMBIA
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif-title font-normal leading-[1.08] text-[#111111]">
               Iluminación contemporánea de formas escultóricas.
@@ -247,7 +247,7 @@ export default function HomePage({ onNavigate }) {
               Iluminación para hogares, estudios y proyectos.
             </h2>
             <p className="text-[#A5A5A0] font-light leading-relaxed text-sm sm:text-base">
-              Acompañamos a interioristas, arquitectos y clientes particulares en la selección de piezas, escalas y temperaturas de luz para espacios residenciales, hotelería y locales comerciales.
+              Si estás buscando una lámpara para tu sala, tu habitación o un proyecto especial, escríbenos. Te ayudamos a elegir el tamaño y el tipo de luz que mejor se adapte a tu espacio.
             </p>
             <div className="pt-4">
               <a
