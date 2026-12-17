@@ -273,15 +273,15 @@ assert(homePageContent.includes('Leora-Floral-May-2025_14_sx1wrx.jpg'), 'R1 (015
 assert(homePageContent.includes('Leora-Floral-May-2025_41_fd1yxk.jpg'), 'R1 (015): HomePage.jsx must include third Hero photo');
 assert(homePageContent.includes('Iluminación contemporánea de formas escultóricas.'), 'R1 (015): HomePage.jsx must include new Hero title');
 
-// R2: Secciones de portada y FAQ de bombillo inalámbrico recargable (3 temperaturas o RGB)
+// R2: Secciones de portada y FAQ de bombilla LED de luz cálida (sin inalámbricas)
 assert(homePageContent.includes('Lámparas de Mesa'), 'R2 (015): HomePage.jsx must include Lámparas de Mesa section');
 assert(homePageContent.includes('Línea Sculpted'), 'R2 (015): HomePage.jsx must include Línea Sculpted');
 assert(homePageContent.includes('Línea Mini'), 'R2 (015): HomePage.jsx must include Línea Mini');
 assert(homePageContent.includes('Proyectos y asesoría'), 'R2 (015): HomePage.jsx must include Proyectos y asesoría section');
-assert(homePageContent.includes('Iluminación Inalámbrica'), 'R2 (015): HomePage.jsx must include Iluminación Inalámbrica pillar');
+assert(homePageContent.includes('Lista para Conectar'), 'R2 (015): HomePage.jsx must include Lista para Conectar pillar');
 assert(homePageContent.includes('<details'), 'R2 (015): HomePage.jsx must include <details> FAQ accordion');
-assert(/inal[aá]mbrico\s+recargable/i.test(homePageContent), 'R2 (015): HomePage.jsx FAQ must mention bombillo inalámbrico recargable');
-assert(/3\s*temperaturas/i.test(homePageContent) && /RGB/i.test(homePageContent), 'R2 (015): HomePage.jsx FAQ must mention 3 temperaturas and RGB');
+assert(!/inal[aá]mbric[oa]/i.test(homePageContent), 'HomePage.jsx must not mention inalámbrico/inalámbrica');
+assert(homePageContent.includes('luz cálida'), 'HomePage.jsx must mention luz cálida');
 
 // R4: index.html debe incluir <meta name="description">
 assert(/<meta\s+name=["']description["']\s+content=/i.test(indexHtml), 'R4 (015): index.html must include <meta name="description">');

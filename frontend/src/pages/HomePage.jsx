@@ -82,7 +82,7 @@ export default function HomePage({ onNavigate }) {
               Iluminación contemporánea de formas escultóricas.
             </h1>
             <p className="text-base sm:text-lg text-[#55524E] max-w-2xl font-light leading-relaxed">
-              Lámparas de mesa de líneas orgánicas diseñadas para transformar la atmósfera de hogares, estudios y proyectos con luz inalámbrica sin cables.
+              Lámparas de mesa de líneas orgánicas diseñadas para transformar la atmósfera de hogares, estudios y proyectos con luz LED cálida.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
@@ -285,10 +285,10 @@ export default function HomePage({ onNavigate }) {
             </p>
           </div>
           <div className="p-8 space-y-2">
-            <span className="text-[11px] font-mono-tech tracking-[0.2em] text-[#888] uppercase">02 / LIBERTAD</span>
-            <h3 className="font-serif-title text-base font-medium text-[#121212]">Iluminación Inalámbrica</h3>
+            <span className="text-[11px] font-mono-tech tracking-[0.2em] text-[#888] uppercase">02 / LUZ CÁLIDA</span>
+            <h3 className="font-serif-title text-base font-medium text-[#121212]">Lista para Conectar</h3>
             <p className="text-xs text-[#666] font-light leading-relaxed">
-              Bombillo inalámbrico recargable incluido, sin cables a la vista, disponible en versión de 3 temperaturas o RGB.
+              Incluye socket y bombilla LED de luz cálida para crear un ambiente acogedor desde el primer momento.
             </p>
           </div>
           <div className="p-8 space-y-2">
@@ -327,17 +327,7 @@ export default function HomePage({ onNavigate }) {
                 <span className="text-xs font-mono-tech text-[#888] group-open:rotate-45 transition-transform">+</span>
               </summary>
               <p className="mt-3 text-sm text-[#666] font-light leading-relaxed">
-                Cada pieza incluye la lámpara escultórica, un bombillo inalámbrico recargable y su cable de carga USB. Puedes elegir la versión de 3 temperaturas de luz (cálida, neutra y fría) o la versión RGB multicolor según el ambiente que quieras crear.
-              </p>
-            </details>
-
-            <details className="group py-5">
-              <summary className="flex cursor-pointer items-center justify-between font-serif-title text-lg text-[#121212] list-none">
-                <span>¿Cómo funciona el bombillo inalámbrico?</span>
-                <span className="text-xs font-mono-tech text-[#888] group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <p className="mt-3 text-sm text-[#666] font-light leading-relaxed">
-                El bombillo inalámbrico recargable se carga fácilmente con el cable incluido y te permite ubicar la lámpara en mesas auxiliares, repisas o centros de mesa sin depender de tomas cercanas ni cables visibles. Permite alternar entre sus modos de 3 temperaturas o colores RGB y regular la intensidad.
+                Cada pieza incluye la lámpara, el socket y la bombilla LED de luz cálida lista para usar.
               </p>
             </details>
 

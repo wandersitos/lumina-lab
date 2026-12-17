@@ -263,7 +263,7 @@ function MainApp() {
               {siteConfig.name.toUpperCase()}
             </h3>
             <p className="text-xs text-[#888] font-light max-w-sm leading-relaxed">
-              Piezas escultóricas con iluminación inalámbrica recargable diseñadas para transformar tus espacios.
+              Piezas escultóricas con luz LED cálida diseñadas para transformar tus espacios.
             </p>
             <span className="text-[11px] font-mono-tech text-[#AAA] block">Medellín, Colombia</span>
           </div>
@@ -311,7 +311,7 @@ function MainApp() {
             <h4 className="text-[11px] font-mono-tech tracking-[0.2em] uppercase text-[#AAA]">NUESTRAS PIEZAS</h4>
             <ul className="text-xs space-y-2 text-[#777] font-light">
               <li>Piezas escultóricas de mesa</li>
-              <li>Bombillo inalámbrico recargable incluido</li>
+              <li>Socket y bombilla LED de luz cálida incluidos</li>
               <li>Envío asegurado a toda Colombia</li>
               <li>Atención directa y asesoría en espacios</li>
             </ul>
