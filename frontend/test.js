@@ -369,4 +369,16 @@ assert(productCardContent.includes('effective_price'), 'R2 (023): ProductCard.js
 assert(cartContextContent.includes('productionTime'), 'R2 (023): CartContext.jsx must store productionTime');
 assert(cartDrawerContent.includes('productionTime'), 'R2 (023): CartDrawer.jsx must display productionTime');
 
+// =============================================================================
+// 14. R1-R4 (024-carrusel-imagenes-producto): Carrusel de imágenes y sin "Elegir opciones"
+// =============================================================================
+console.log('Verifying 024-carrusel-imagenes-producto requirements...');
+
+assert(productCardContent.includes('snap-x') && productCardContent.includes('snap-mandatory'), 'R1-R2 (024): ProductCard.jsx must support horizontal touch scroll-snap');
+assert(productCardContent.includes('Imagen anterior') && productCardContent.includes('Siguiente imagen'), 'R1 (024): ProductCard.jsx must include prev/next arrow buttons');
+assert(!productCardContent.includes('Elegir opciones') && !productCardContent.includes('btn-choose-options'), 'R4 (024): ProductCard.jsx must not render Elegir opciones button');
+
+assert(detailPageContent.includes('snap-x') && detailPageContent.includes('snap-mandatory'), 'R1-R2 (024): ProductDetailPage.jsx must support horizontal touch scroll-snap');
+assert(detailPageContent.includes('Imagen anterior') && detailPageContent.includes('Siguiente imagen'), 'R1 (024): ProductDetailPage.jsx must include prev/next arrow buttons');
+
 console.log('All frontend verification tests passed successfully!');
