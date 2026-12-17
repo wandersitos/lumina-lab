@@ -68,17 +68,58 @@ export default function ProductCard({ product, onSelectDetail }) {
     }
   }
   const hasPriceRange = minPrice !== maxPrice;
-  const displayPriceText = hasPriceRange
-    ? `Desde ${formatCOP(minPrice)} COP`
-    : `${formatCOP(minPrice)} COP`;
-
   const connectionGroup =
     optionGroups.find((g) => g.slug === 'conexion') ||
     optionGroups.find((g) => g.slug !== 'tamano') ||
     null;
   const sizeGroup = optionGroups.find((g) => g.slug === 'tamano') || null;
 
-  // Manejo de navegación que respeta el click de la rueda del ratón (botón central) y teclas modificadoras
+  const sizeOptions = Array.isArray(sizeGroup?.options) ? sizeGroup.options : [];
+  const [selectedSizeSlug, setSelectedSizeSlug] = useState(() => {
+    const firstAvailable = sizeOptions.find((o) => o.in_stock);
+    return firstAvailable ? firstAvailable.slug : null;
+  });
+
+  const selectedSizeOption =
+    sizeOptions.find((o) => o.slug === selectedSizeSlug && o.in_stock) ||
+    sizeOptions.find((o) => o.in_stock) ||
+    null;
+
+  const effectivePrice = selectedSizeOption
+    ? selectedSizeOption.effective_price !== null && selectedSizeOption.effective_price !== undefined
+      ? Number(selectedSizeOption.effective_price)
+      : basePrice + Number(selectedSizeOption.price_delta || 0)
+    : minPrice;
+
+  const effectiveDimensions =
+    selectedSizeOption?.effective_dimensions || product.dimensions || 'PLA Ecológico';
+  const effectiveProductionTime =
+    selectedSizeOption?.effective_production_time || product.deliveryTime || '';
+
+  const selectedOptionsPayload =
+    sizeGroup && selectedSizeOption
+      ? [
+          {
+            groupId: sizeGroup.id,
+            groupSlug: sizeGroup.slug,
+            groupName: sizeGroup.name,
+            optionId: selectedSizeOption.id,
+            optionSlug: selectedSizeOption.slug,
+            optionName: selectedSizeOption.name,
+            priceDelta: Number(selectedSizeOption.price_delta || 0),
+            effectivePrice: selectedSizeOption.effective_price ?? null,
+            effectiveDimensions: selectedSizeOption.effective_dimensions || '',
+            effectiveProductionTime: selectedSizeOption.effective_production_time || '',
+          },
+        ]
+      : [];
+
+  const displayPriceText = selectedSizeOption
+    ? `${formatCOP(effectivePrice)} COP`
+    : hasPriceRange
+    ? `Desde ${formatCOP(minPrice)} COP`
+    : `${formatCOP(minPrice)} COP`;
+
   const handleLinkClick = (e, path) => {
     // Si el usuario hace click normal izquierdo sin Ctrl ni Cmd, prevenimos navegación completa
     if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
@@ -93,15 +134,26 @@ export default function ProductCard({ product, onSelectDetail }) {
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    addToCart(product, null, 1);
+    addToCart(
+      {
+        ...product,
+        effectivePrice,
+        dimensions: effectiveDimensions,
+        productionTime: effectiveProductionTime,
+      },
+      null,
+      1,
+      selectedOptionsPayload
+    );
   };
 
   const handleBuyWhatsApp = (e) => {
     e.preventDefault();
     e.stopPropagation();
     const wppNumber = siteConfig.social?.whatsapp?.number?.replace(/[^0-9]/g, '') || '573001234567';
+    const sizeLabel = selectedSizeOption ? ` [${sizeGroup?.name || 'Tamaño'}: ${selectedSizeOption.name}]` : '';
     const message = encodeURIComponent(
-      `Hola Lumina Lab! Estoy interesado en la lámpara *${product.name}* (${formatCOP(product.price)} COP). ¿Tienen disponibilidad?`
+      `Hola Lumina Lab! Estoy interesado en la lámpara *${product.name}*${sizeLabel} (${formatCOP(effectivePrice)} COP). ¿Tienen disponibilidad?`
     );
     window.open(`https://wa.me/${wppNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
@@ -202,7 +254,7 @@ export default function ProductCard({ product, onSelectDetail }) {
 
         {/* Acciones flotantes al pasar el cursor */}
         <div className="hidden sm:flex absolute inset-x-3 bottom-7 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col gap-1.5 z-20">
-          {!hasOptions && (
+          {(!hasOptions || (sizeOptions.length > 0 && !connectionGroup && Boolean(selectedSizeOption))) && (
             <button
               type="button"
               onClick={handleAddToCart}
@@ -238,7 +290,7 @@ export default function ProductCard({ product, onSelectDetail }) {
             </span>
           </div>
 
-          {(connectionGroup || (sizeGroup && sizeGroup.options?.length > 0)) && (
+          {(connectionGroup || sizeOptions.length > 0) && (
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
               {connectionGroup?.options?.map((opt) => (
                 <span
@@ -253,12 +305,33 @@ export default function ProductCard({ product, onSelectDetail }) {
                   {!opt.in_stock && ' (Agotada)'}
                 </span>
               ))}
-              {sizeGroup && sizeGroup.options?.length > 0 && (
-                <span className="text-[10px] font-mono-tech text-[#777]">
-                  · {sizeGroup.options.length}{' '}
-                  {sizeGroup.options.length === 1 ? 'tamaño' : 'tamaños'}
-                </span>
-              )}
+              {sizeOptions.map((opt) => {
+                const isSelected = selectedSizeOption?.slug === opt.slug;
+                const isAvailable = Boolean(opt.in_stock);
+                return (
+                  <button
+                    key={opt.id || opt.slug}
+                    type="button"
+                    disabled={!isAvailable}
+                    aria-pressed={isSelected}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (isAvailable) setSelectedSizeSlug(opt.slug);
+                    }}
+                    className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-mono-tech border transition-all ${
+                      !isAvailable
+                        ? 'bg-[#FAF9F7] text-[#999] border-[#EAE8E3] line-through cursor-not-allowed'
+                        : isSelected
+                        ? 'bg-[#121212] text-white border-[#121212] shadow-sm'
+                        : 'bg-white text-[#121212] border-[#D8D5CD] hover:border-[#121212]'
+                    }`}
+                  >
+                    {opt.name}
+                    {!isAvailable && ' (Agotada)'}
+                  </button>
+                );
+              })}
             </div>
           )}
 
@@ -269,7 +342,7 @@ export default function ProductCard({ product, onSelectDetail }) {
 
         {/* Footer de Tarjeta con enlace nativo a ficha */}
         <div className="pt-3 border-t border-[#F0EFEA] flex items-center justify-between text-[11px] font-mono-tech text-[#777]">
-          <span>{product.dimensions || 'PLA Ecológico'}</span>
+          <span>{effectiveDimensions}</span>
           <a
             href={productUrl}
             onClick={(e) => handleLinkClick(e, productUrl)}
