@@ -381,4 +381,14 @@ assert(!productCardContent.includes('Elegir opciones') && !productCardContent.in
 assert(detailPageContent.includes('snap-x') && detailPageContent.includes('snap-mandatory'), 'R1-R2 (024): ProductDetailPage.jsx must support horizontal touch scroll-snap');
 assert(detailPageContent.includes('Imagen anterior') && detailPageContent.includes('Siguiente imagen'), 'R1 (024): ProductDetailPage.jsx must include prev/next arrow buttons');
 
+// =============================================================================
+// 15. R1-R3 (025-tamanos-seleccionables-en-card): Selector de tamaño en ProductCard
+// =============================================================================
+console.log('Verifying 025-tamanos-seleccionables-en-card requirements...');
+
+assert(productCardContent.includes('selectedSizeSlug'), 'R1 (025): ProductCard.jsx must manage selectedSizeSlug state');
+assert(productCardContent.includes('aria-pressed'), 'R1 (025): ProductCard.jsx size buttons must expose aria-pressed');
+assert(productCardContent.includes('effectiveDimensions'), 'R2 (025): ProductCard.jsx must compute effectiveDimensions for selected size');
+assert(productCardContent.includes('selectedOptionsPayload'), 'R2 (025): ProductCard.jsx must pass selectedOptionsPayload to addToCart');
+
 console.log('All frontend verification tests passed successfully!');
