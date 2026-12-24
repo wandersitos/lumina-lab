@@ -1,7 +1,12 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext.jsx';
 import { siteConfig } from '../config/site.js';
-import { buildGalleryImages, computeLaunchDiscount, formatDimensionsToCm } from '../pages/ProductDetailPage.jsx';
+import {
+  buildGalleryImages,
+  computeLaunchDiscount,
+  formatDimensionsToCm,
+  resolveEffectiveOriginalPrice,
+} from '../pages/ProductDetailPage.jsx';
 
 // Imagen de contingencia arquitectónica sobria
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80';
@@ -122,11 +127,20 @@ export default function ProductCard({ product, onSelectDetail }) {
     : `${formatCOP(minPrice)} COP`;
 
   const showConcretePrice = Boolean(selectedSizeOption) || !hasPriceRange;
+  const selectedSizeOwnPriceOption =
+    selectedSizeOption &&
+    selectedSizeOption.effective_price !== null &&
+    selectedSizeOption.effective_price !== undefined
+      ? selectedSizeOption
+      : null;
+  const effectiveOriginalPrice = resolveEffectiveOriginalPrice(
+    product,
+    selectedSizeOption ? [selectedSizeOption] : [],
+    selectedSizeOwnPriceOption,
+    0
+  );
   const launchDiscount = showConcretePrice
-    ? computeLaunchDiscount(
-        effectivePrice,
-        product.original_price ?? product.originalPrice ?? null
-      )
+    ? computeLaunchDiscount(effectivePrice, effectiveOriginalPrice)
     : { hasDiscount: false, originalPrice: null, discountPercent: 0 };
 
   const handleLinkClick = (e, path) => {
