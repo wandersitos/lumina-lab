@@ -162,7 +162,12 @@ class ProductionConfigTests(TestCase):
         self.assertTrue(vercel_path.exists(), "frontend/vercel.json must exist")
         config = json.loads(vercel_path.read_text(encoding="utf-8"))
         self.assertIn("rewrites", config)
-        self.assertIn({"source": "/(.*)", "destination": "/index.html"}, config["rewrites"])
+        spa_rewrites = [r for r in config["rewrites"] if r.get("destination") == "/index.html"]
+        self.assertTrue(spa_rewrites, "frontend/vercel.json must configure an SPA fallback rewrite to /index.html")
+        self.assertIn(
+            spa_rewrites[0].get("source"),
+            {"/(.*)", "/((?!robots\\.txt|sitemap\\.xml).*)"},
+        )
 
     def test_r4_init_admin_command(self):
         """R4: manage.py init_admin requires env vars and creates superuser idempotently."""
