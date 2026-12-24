@@ -101,7 +101,7 @@ export default function ProductFilters({
         </h3>
         <div className="space-y-2">
           {[
-            { id: 'Sculpted', label: 'Sculpted' },
+            { id: 'Sculpted', label: 'Medianas y grandes' },
             { id: 'Mini', label: 'Mini' },
           ].map((item) => {
             const isChecked = selectedCategories.includes(item.id);

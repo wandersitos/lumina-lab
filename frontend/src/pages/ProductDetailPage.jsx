@@ -6,6 +6,26 @@ import { useCart } from '../context/CartContext.jsx';
 
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80';
 
+export function formatCategoryLabel(category) {
+  if (!category) return 'Escultural';
+  const normalized = String(category).trim().toLowerCase();
+  if (normalized === 'sculpted') return 'Medianas y grandes';
+  if (normalized === 'mini') return 'Mini';
+  return category;
+}
+
+export function formatDimensionsToCm(rawDimensions) {
+  if (!rawDimensions || typeof rawDimensions !== 'string') return '';
+  if (!/\bmm\b/i.test(rawDimensions)) return rawDimensions;
+  return rawDimensions
+    .replace(/(\d+(?:[.,]\d+)?)/g, (numStr) => {
+      const value = Number(numStr.replace(',', '.'));
+      if (Number.isNaN(value)) return numStr;
+      return String(Math.round(value / 10));
+    })
+    .replace(/\bmm\b/gi, 'cm');
+}
+
 export function resolveGalleryUrl(img, product) {
   if (!img || typeof img !== 'string') return '';
   if (img.startsWith('http')) return img;
@@ -235,7 +255,15 @@ export default function ProductDetailPage({ slug, onNavigate }) {
   const optionDimensions = selectedOptionsList.find(
     (opt) => opt.effective_dimensions
   )?.effective_dimensions;
-  const effectiveDimensions = optionDimensions || product.dimensions || '24 x 25 x 25 cm';
+  const effectiveDimensions = formatDimensionsToCm(
+    optionDimensions || product.dimensions || '17 x 17 x 16 cm'
+  );
+  const categoryLabel = formatCategoryLabel(product.category);
+  const recommendedSpace =
+    product.recommendedSpace ||
+    (String(product.category || '').trim().toLowerCase() === 'mini'
+      ? 'Mesas de noche, repisas, escritorios y rincones acogedores'
+      : 'Salas, consolas, mesas auxiliares y escritorios');
 
   const defaultProductionTime =
     product.deliveryTime ||
@@ -337,7 +365,7 @@ export default function ProductDetailPage({ slug, onNavigate }) {
                 </span>
                 {product.category && (
                   <span className="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-[10px] font-mono-tech uppercase tracking-wider text-white">
-                    {product.category}
+                    {categoryLabel}
                   </span>
                 )}
               </div>
@@ -426,7 +454,7 @@ export default function ProductDetailPage({ slug, onNavigate }) {
             {/* Cabecera Editorial */}
             <div className="space-y-2">
               <span className="text-[11px] font-mono-tech uppercase tracking-[0.25em] text-[#888] block">
-                {product.collection ? `Colección ${product.collection.toUpperCase()}` : 'Edición 3D'} • {product.category || 'Escultural'}
+                {product.collection ? `Colección ${product.collection.toUpperCase()}` : 'Edición 3D'} • {categoryLabel}
               </span>
               <h1 className="text-3xl sm:text-4xl font-serif-title font-medium text-[#121212] leading-tight">
                 {product.name}
@@ -436,7 +464,7 @@ export default function ProductDetailPage({ slug, onNavigate }) {
                   {formatCOP(effectivePrice)} COP
                 </span>
                 <span className="text-xs font-mono-tech text-[#888] block mt-0.5">
-                  IVA incluido • Envío asegurado a toda Colombia
+                  IVA incluido • Envío asegurado a toda Colombia (se cotiza según tu ciudad)
                 </span>
               </div>
             </div>
@@ -572,19 +600,31 @@ export default function ProductDetailPage({ slug, onNavigate }) {
               </h2>
               
               <div className="grid grid-cols-1 gap-2.5 text-xs font-mono-tech">
-                <div className="flex justify-between py-2 border-b border-[#F0EFEA]">
-                  <span className="text-[#888]">Dimensiones:</span>
-                  <span className="font-medium text-[#121212]">{effectiveDimensions}</span>
+                <div className="flex justify-between gap-4 py-2 border-b border-[#F0EFEA]">
+                  <span className="text-[#888] shrink-0">Dimensiones:</span>
+                  <span className="font-medium text-[#121212] text-right">{effectiveDimensions}</span>
                 </div>
-                <div className="flex justify-between py-2 border-b border-[#F0EFEA]">
-                  <span className="text-[#888]">Tiempo de producción:</span>
-                  <span className="font-medium text-[#121212]">
+                <div className="flex justify-between gap-4 py-2 border-b border-[#F0EFEA]">
+                  <span className="text-[#888] shrink-0">Tiempo de producción:</span>
+                  <span className="font-medium text-[#121212] text-right">
                     {effectiveProductionTime}
                   </span>
                 </div>
-                <div className="flex justify-between py-2 border-b border-[#F0EFEA]">
-                  <span className="text-[#888]">Tecnología de luz:</span>
-                  <span className="font-medium text-[#121212]">LED</span>
+                <div className="flex justify-between gap-4 py-2 border-b border-[#F0EFEA]">
+                  <span className="text-[#888] shrink-0">Iluminación:</span>
+                  <span className="font-medium text-[#121212] text-right">
+                    Socket y bombilla <span>LED</span> de luz cálida incluidos
+                  </span>
+                </div>
+                <div className="flex justify-between gap-4 py-2 border-b border-[#F0EFEA]">
+                  <span className="text-[#888] shrink-0">Espacio recomendado:</span>
+                  <span className="font-medium text-[#121212] text-right">{recommendedSpace}</span>
+                </div>
+                <div className="flex justify-between gap-4 py-2 border-b border-[#F0EFEA]">
+                  <span className="text-[#888] shrink-0">Garantía:</span>
+                  <span className="font-medium text-[#121212] text-right">
+                    Por defectos de fábrica o daños en el transporte
+                  </span>
                 </div>
               </div>
             </div>

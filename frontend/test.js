@@ -275,8 +275,8 @@ assert(homePageContent.includes('Iluminación contemporánea de formas escultór
 
 // R2: Secciones de portada y FAQ de bombilla LED de luz cálida (sin inalámbricas)
 assert(homePageContent.includes('Lámparas de Mesa'), 'R2 (015): HomePage.jsx must include Lámparas de Mesa section');
-assert(homePageContent.includes('Línea Sculpted'), 'R2 (015): HomePage.jsx must include Línea Sculpted');
-assert(homePageContent.includes('Línea Mini'), 'R2 (015): HomePage.jsx must include Línea Mini');
+assert(homePageContent.includes('Medianas y grandes'), 'R1 (026): HomePage.jsx must include Medianas y grandes');
+assert(homePageContent.includes('Mini'), 'R1 (026): HomePage.jsx must include Mini');
 assert(homePageContent.includes('Proyectos y asesoría'), 'R2 (015): HomePage.jsx must include Proyectos y asesoría section');
 assert(homePageContent.includes('Lista para Conectar'), 'R2 (015): HomePage.jsx must include Lista para Conectar pillar');
 assert(homePageContent.includes('<details'), 'R2 (015): HomePage.jsx must include <details> FAQ accordion');
