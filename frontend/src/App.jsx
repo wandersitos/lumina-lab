@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { siteConfig, updateSiteConfigFromContent } from './config/site.js';
+import { products as officialProducts } from './data/luminaProducts.js';
+import { buildPageSeo, applySeoToDocument } from './utils/seo.js';
 import CartDrawer from './components/CartDrawer.jsx';
 import { CartProvider, useCart } from './context/CartContext.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -189,7 +191,58 @@ function parseCurrentRoute() {
 
 function MainApp() {
   const [route, setRoute] = useState(parseCurrentRoute);
+  const [activeProduct, setActiveProduct] = useState(() =>
+    route.view === 'product-detail' && route.slug
+      ? officialProducts.find((p) => p.slug === route.slug) || null
+      : null
+  );
   const [, setContentTimestamp] = useState(Date.now());
+
+  // Sincronizar producto activo para metadatos SEO y JSON-LD en fichas
+  useEffect(() => {
+    if (route.view !== 'product-detail' || !route.slug) {
+      setActiveProduct(null);
+      return;
+    }
+
+    let isMounted = true;
+    const localProd = officialProducts.find((p) => p.slug === route.slug) || null;
+    setActiveProduct(localProd);
+
+    const envUrl = import.meta.env.VITE_API_URL;
+    const baseUrl = envUrl ? envUrl.replace(/\/+$/, '') : '';
+    fetch(`${baseUrl}/api/products/${route.slug}/`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        if (isMounted && data) {
+          setActiveProduct(data);
+        }
+      })
+      .catch(() => {
+        // Mantiene el respaldo local de luminaProducts.js
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [route.view, route.slug]);
+
+  // Actualizar <title>, meta description, Open Graph y JSON-LD al cambiar de vista o producto
+  useEffect(() => {
+    const origin =
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : 'https://luminalab-studio.com';
+    const seo = buildPageSeo({
+      view: route.view,
+      product: route.view === 'product-detail' ? activeProduct : null,
+      origin,
+    });
+    applySeoToDocument(seo, document);
+  }, [route.view, route.slug, activeProduct]);
 
   // Cargar contenidos dinámicos del sitio desde la API (WhatsApp, Instagram, Hero, etc.)
   useEffect(() => {
