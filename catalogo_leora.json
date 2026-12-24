@@ -1,12 +1,12 @@
 [
   {
-    "name": "O1 GRAVITY SCULPTED LAMP",
+    "name": "Lámpara de mesa Gravedad",
     "slug": "o1-gravity-sculpted-lamp",
     "price": 150000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Moldeada por simulaciones de fuerzas gravitatorias espaciales. Crea curvas únicas que filtran la luz.",
-    "dimensions": "170 x 170 x 159 mm",
+    "description": "Moldeada a partir de simulaciones de fuerzas gravitatorias, sus curvas escultóricas filtran una luz cálida y envolvente. Ideal para mesas auxiliares de sala, consolas o escritorios.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -25,13 +25,13 @@
     "is_active": true
   },
   {
-    "name": "O2 LANDSCAPE SCULPTED LAMP",
+    "name": "Lámpara de mesa Paisaje",
     "slug": "o2-landscape-sculpted-lamp",
     "price": 100000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Presenta contornos fluidos que evocan colinas y valles ondulados.",
-    "dimensions": "170 x 170 x 159 mm",
+    "description": "Contornos fluidos que evocan colinas y valles ondulados, proyectando una iluminación ambiental serena. Pensada para salas, aparadores, recibidores y estudios.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -52,13 +52,13 @@
     "is_active": true
   },
   {
-    "name": "O3 DUNE SCULPTED LAMP",
+    "name": "Lámpara de mesa Duna",
     "slug": "o3-dune-sculpted-lamp",
     "price": 100000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Inspirada en las dunas de arena esculpidas por el viento; transforma una esfera en curvas suaves.",
-    "dimensions": "169 x 170 x 161 mm",
+    "description": "Inspirada en las dunas de arena esculpidas por el viento, suaviza el ambiente con pliegues orgánicos y luz cálida difusa. Perfecta para salas, mesas auxiliares y dormitorios.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -78,13 +78,13 @@
     "is_active": true
   },
   {
-    "name": "O4 FLOW SCULPTED LAMP",
+    "name": "Lámpara de mesa Flujo",
     "slug": "o4-flow-sculpted-lamp",
     "price": 100000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Captura el movimiento fluido del agua con líneas suaves y superficies onduladas.",
-    "dimensions": "169 x 170 x 160 mm",
+    "description": "Captura el movimiento continuo del agua en líneas suaves y superficies onduladas que bañan el espacio con luz cálida. Ideal para consolas, salas y rincones de lectura.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -106,13 +106,13 @@
     "is_active": true
   },
   {
-    "name": "O5 WIND-SCULPTED LAMP",
+    "name": "Lámpara de mesa Viento",
     "slug": "o5-wind-sculpted-lamp",
     "price": 150000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Diseño de mayor escala inspirado en la fuerza erosiva del viento sobre la materia.",
-    "dimensions": "170 x 170 x 160 mm",
+    "description": "Inspirada en la fuerza escultórica del viento sobre la materia, sus relieves continuos proyectan sombras suaves y luz cálida. Ideal para salas, mesas auxiliares y escritorios.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -133,13 +133,13 @@
     "is_active": true
   },
   {
-    "name": "O6 LAVA SCULPTED LAMP",
+    "name": "Lámpara de mesa Lava",
     "slug": "o6-lava-sculpted-lamp",
     "price": 125000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Evolución de una esfera hacia contornos estratificados que suavizan la luz ambiental.",
-    "dimensions": "170 x 170 x 158 mm",
+    "description": "Evolución de una esfera hacia contornos estratificados que atenúan el resplandor y crean una atmósfera acogedora. Recomendada para salas, comedores auxiliares y estudios.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -160,13 +160,13 @@
     "is_active": true
   },
   {
-    "name": "O7 CORAL SCULPTED LAMP",
+    "name": "Lámpara de mesa Coral",
     "slug": "o7-coral-sculpted-lamp",
     "price": 150000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Mezcla ramificaciones orgánicas con curvas fluidas, imitando la complejidad del coral.",
-    "dimensions": "168 x 170 x 159 mm",
+    "description": "Combina ramificaciones orgánicas y curvas fluidas que evocan la textura del coral con luz cálida ambiental. Aporta carácter a salas, consolas y mesas principales.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -190,13 +190,13 @@
     "is_active": true
   },
   {
-    "name": "O8 RIVER SCULPTED LAMP",
+    "name": "Lámpara de mesa Río",
     "slug": "o8-river-sculpted-lamp",
     "price": 100000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Inspirada en el curso de un río, con crestas fluidas y patrones de sombras rítmicos.",
-    "dimensions": "170 x 170 x 160 mm",
+    "description": "Inspirada en el cauce de un río, sus crestas fluidas dibujan patrones rítmicos de luz y sombra. Ideal para mesas auxiliares, estudios y espacios de descanso.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -218,13 +218,13 @@
     "is_active": true
   },
   {
-    "name": "O9 REEF SCULPTED LAMP",
+    "name": "Lámpara de mesa Arrecife",
     "slug": "o9-reef-sculpted-lamp",
     "price": 125000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Evoca formaciones de arrecifes oceánicos con formas convergentes que difunden la luz.",
-    "dimensions": "170 x 169 x 166 mm",
+    "description": "Evoca formaciones de arrecifes oceánicos con volúmenes convergentes que difunden una luz cálida equilibrada. Perfecta para salas, aparadores y recibidores.",
+    "dimensions": "17 x 17 x 17 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -246,13 +246,13 @@
     "is_active": true
   },
   {
-    "name": "O10 GROWTH SCULPTED LAMP",
+    "name": "Lámpara de mesa Brote",
     "slug": "o10-growth-sculpted-lamp",
     "price": 125000.0,
     "category": "Sculpted",
     "collection": "leora",
-    "description": "Basada en simulaciones de crecimiento natural, con crestas orgánicas que nacen de una esfera.",
-    "dimensions": "170 x 168 x 163 mm",
+    "description": "Basada en patrones de crecimiento natural, sus crestas orgánicas nacen de una esfera para suavizar la iluminación. Ideal para escritorios, salas y mesas auxiliares.",
+    "dimensions": "17 x 17 x 16 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -272,13 +272,13 @@
     "is_active": true
   },
   {
-    "name": "O11-S OCEAN PETALS SCULPTED MINI LAMP",
+    "name": "Mini lámpara Pétalos de Océano",
     "slug": "o11-s-ocean-petals-sculpted-mini-lamp",
     "price": 150000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Capas onduladas que parecen haber sido divididas por una ola.",
-    "dimensions": "148 x 158 x 130 mm",
+    "description": "Capas onduladas que evocan el movimiento de una ola y difunden una luz cálida suave. Su formato compacto es ideal para mesas de noche, repisas y nichos.",
+    "dimensions": "15 x 16 x 13 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -299,13 +299,13 @@
     "is_active": true
   },
   {
-    "name": "O12-S FIRE SCULPTED MINI LAMP",
+    "name": "Mini lámpara Fuego",
     "slug": "o12-s-fire-sculpted-mini-lamp",
     "price": 125000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Usa dos tipos de PLA (negro/naranja) para crear un brillo cálido focalizado.",
-    "dimensions": "150 x 145 x 120 mm",
+    "description": "Diseño de contraste cálido con relieve escultórico que proyecta un resplandor íntimo y focalizado. Ideal para mesas de noche, escritorios y repisas decorativas.",
+    "dimensions": "15 x 15 x 12 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -330,13 +330,13 @@
     "is_active": true
   },
   {
-    "name": "O13-S EROSION SCULPTED MINI LAMP",
+    "name": "Mini lámpara Erosión",
     "slug": "o13-s-erosion-sculpted-mini-lamp",
     "price": 100000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Inspirada en formaciones rocosas milenarias con múltiples capas de sombra.",
-    "dimensions": "150 x 150 x 140 mm",
+    "description": "Inspirada en formaciones rocosas milenarias con capas de sombra que suavizan la luz cálida. Perfecta para mesas de noche, libreros y escritorios compactos.",
+    "dimensions": "15 x 15 x 14 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -357,13 +357,13 @@
     "is_active": true
   },
   {
-    "name": "O14-S PLATE CORAL MINI LAMP",
+    "name": "Mini lámpara Coral Plano",
     "slug": "o14-s-plate-coral-mini-lamp",
     "price": 125000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Inspirada en las formaciones planas y extendidas del coral de placa, esta lámpara crea un hermoso patrón de luz ambiental.",
-    "dimensions": "180 x 179 x 138 mm",
+    "description": "Inspirada en las formaciones extendidas del coral de placa, crea un patrón envolvente de luz ambiental cálida. Ideal para repisas amplias, mesas de noche y estudios.",
+    "dimensions": "18 x 18 x 14 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -381,13 +381,13 @@
     "is_active": true
   },
   {
-    "name": "O15-S BIOMORPHIC MINI LAMP",
+    "name": "Mini lámpara Biomórfica",
     "slug": "o15-s-biomorphic-mini-lamp",
     "price": 125000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Cada unidad es única; el diseño computacional se genera individualmente para cada pedido.",
-    "dimensions": "149 x 149 x 135 mm",
+    "description": "Volumen orgánico de geometría biomórfica con pliegues continuos que filtran una luz cálida y relajante. Ideal para mesas de noche, escritorios y repisas.",
+    "dimensions": "15 x 15 x 14 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -405,13 +405,13 @@
     "is_active": true
   },
   {
-    "name": "O16-S UNDERWATER BLOOM MINI LAMP",
+    "name": "Mini lámpara Flor Marina",
     "slug": "o16-s-underwater-bloom-mini-lamp",
     "price": 150000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Captura la magia de un florecimiento submarino con esta delicada lámpara que difunde la luz como rayos de sol en el océano.",
-    "dimensions": "120 x 181 x 173 mm",
+    "description": "Evoca un florecimiento submarino con silueta estilizada que difunde la luz cálida de forma delicada. Pensada para mesas de noche, consolas angostas y repisas.",
+    "dimensions": "12 x 18 x 17 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -430,13 +430,13 @@
     "is_active": true
   },
   {
-    "name": "O17-S BEEHIVE SCULPTED MINI LAMP",
+    "name": "Mini lámpara Panal",
     "slug": "o17-s-beehive-sculpted-mini-lamp",
     "price": 150000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Inspirada en la intrincada geometría de un panal, esta lámpara aporta calidez y orden natural a tu hogar.",
-    "dimensions": "145 x 145 x 141 mm",
+    "description": "Inspirada en la geometría armónica de un panal, aporta calidez visual y orden natural con luz cálida uniforme. Ideal para mesas de noche, escritorios y rincones de lectura.",
+    "dimensions": "15 x 15 x 14 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -455,13 +455,13 @@
     "is_active": true
   },
   {
-    "name": "O18-S SELF ORGANIZED MINI LAMP",
+    "name": "Mini lámpara Armonía",
     "slug": "o18-s-self-organized-mini-lamp",
     "price": 100000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Un tributo a la belleza de la auto-organización en la naturaleza, creando patrones complejos pero armoniosos.",
-    "dimensions": "150 x 149 x 139 mm",
+    "description": "Un tributo a los patrones orgánicos de la naturaleza que crea texturas equilibradas bajo luz cálida. Perfecta para mesas de noche, repisas y estudios.",
+    "dimensions": "15 x 15 x 14 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -479,13 +479,13 @@
     "is_active": true
   },
   {
-    "name": "O19-S FROST MINI LAMP",
+    "name": "Mini lámpara Escarcha",
     "slug": "o19-s-frost-mini-lamp",
     "price": 100000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "Patrones de escarcha cristalina renderizados en forma escultórica, proyectando un brillo frío y etéreo.",
-    "dimensions": "150 x 150 x 141 mm",
+    "description": "Relieves cristalinos inspirados en la escarcha natural que difunden una luz cálida y serena. Ideal para mesas de noche, repisas y rincones de descanso.",
+    "dimensions": "15 x 15 x 14 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",
@@ -502,13 +502,13 @@
     "is_active": true
   },
   {
-    "name": "O20-S MAGMA MINI LAMP",
+    "name": "Mini lámpara Magma",
     "slug": "o20-s-magma-mini-lamp",
     "price": 125000.0,
     "category": "Mini",
     "collection": "leora",
-    "description": "El poder bruto del magma volcánico capturado en forma esculpida: texturas fundidas que brillan con calor interno.",
-    "dimensions": "133 x 149 x 141 mm",
+    "description": "Texturas escultóricas inspiradas en el magma volcánico que proyectan una luz cálida con profundidad visual. Ideal para mesas de noche, escritorios y libreros.",
+    "dimensions": "13 x 15 x 14 cm",
     "material": "PLA Biodegradable",
     "colors": [
       "Blanco Cálido",

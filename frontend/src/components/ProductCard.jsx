@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext.jsx';
 import { siteConfig } from '../config/site.js';
-import { buildGalleryImages } from '../pages/ProductDetailPage.jsx';
+import { buildGalleryImages, formatDimensionsToCm } from '../pages/ProductDetailPage.jsx';
 
 // Imagen de contingencia arquitectónica sobria
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80';
@@ -91,8 +91,9 @@ export default function ProductCard({ product, onSelectDetail }) {
       : basePrice + Number(selectedSizeOption.price_delta || 0)
     : minPrice;
 
-  const effectiveDimensions =
-    selectedSizeOption?.effective_dimensions || product.dimensions || 'PLA Ecológico';
+  const effectiveDimensions = formatDimensionsToCm(
+    selectedSizeOption?.effective_dimensions || product.dimensions || '17 x 17 x 16 cm'
+  );
   const effectiveProductionTime =
     selectedSizeOption?.effective_production_time || product.deliveryTime || '';
 
@@ -338,6 +339,18 @@ export default function ProductCard({ product, onSelectDetail }) {
           <p className="text-xs text-[#666] font-light line-clamp-2 leading-relaxed">
             {product.description}
           </p>
+        </div>
+
+        {/* Acciones visibles en móvil (sin depender de hover) */}
+        <div className="sm:hidden pt-1">
+          <button
+            type="button"
+            onClick={handleBuyWhatsApp}
+            aria-label={`Pedir ${product.name} por WhatsApp`}
+            className="w-full py-2.5 px-3 bg-[#25D366] text-white text-[11px] font-mono-tech tracking-[0.15em] uppercase hover:bg-[#1ebe5d] active:bg-[#1aa851] transition-colors rounded-lg shadow-sm flex items-center justify-center gap-1.5 font-medium btn-whatsapp-mobile"
+          >
+            <span>WhatsApp</span>
+          </button>
         </div>
 
         {/* Footer de Tarjeta con enlace nativo a ficha */}

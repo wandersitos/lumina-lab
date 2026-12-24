@@ -6,25 +6,25 @@ import ProductDetailModal from '../components/ProductDetailModal.jsx';
 
 const HERO_GALLERY = [
   {
-    src: 'https://res.cloudinary.com/dja3bhm9j/image/upload/v1795490346/Leora-Floral-May-2025_4_ue6skw.jpg',
+    src: 'https://res.cloudinary.com/dja3bhm9j/image/upload/f_auto,q_auto,w_900/v1795490346/Leora-Floral-May-2025_4_ue6skw.jpg',
     alt: 'Lámpara escultórica Lumina Lab — vista frontal',
   },
   {
-    src: 'https://res.cloudinary.com/dja3bhm9j/image/upload/v1795490346/Leora-Floral-May-2025_14_sx1wrx.jpg',
+    src: 'https://res.cloudinary.com/dja3bhm9j/image/upload/f_auto,q_auto,w_900/v1795490346/Leora-Floral-May-2025_14_sx1wrx.jpg',
     alt: 'Lámpara escultórica Lumina Lab — detalle de textura y luz',
   },
   {
-    src: 'https://res.cloudinary.com/dja3bhm9j/image/upload/v1795490346/Leora-Floral-May-2025_41_fd1yxk.jpg',
+    src: 'https://res.cloudinary.com/dja3bhm9j/image/upload/f_auto,q_auto,w_900/v1795490346/Leora-Floral-May-2025_41_fd1yxk.jpg',
     alt: 'Lámpara escultórica Lumina Lab — ambiente contemporáneo',
   },
 ];
 
 const O4_FLOW_IMG =
-  'https://res.cloudinary.com/dja3bhm9j/image/upload/v1774209565/lumina-lab/Leora/O4%20Flow%20Sculpted%20Lamp/Photos/01.jpg';
+  'https://res.cloudinary.com/dja3bhm9j/image/upload/f_auto,q_auto,w_900/v1774209565/lumina-lab/Leora/O4%20Flow%20Sculpted%20Lamp/Photos/01.jpg';
 const O15_MINI_IMG =
-  'https://res.cloudinary.com/dja3bhm9j/image/upload/v1774209553/lumina-lab/Leora/O15-s%20Biomorphic/O15-s-V2-02.jpg';
+  'https://res.cloudinary.com/dja3bhm9j/image/upload/f_auto,q_auto,w_900/v1774209553/lumina-lab/Leora/O15-s%20Biomorphic/O15-s-V2-02.jpg';
 const O2_LANDSCAPE_IMG =
-  'https://res.cloudinary.com/dja3bhm9j/image/upload/v1774209559/lumina-lab/Leora/O2%20Landscape%20Sculpted%20Lamp/Photos/03.jpg';
+  'https://res.cloudinary.com/dja3bhm9j/image/upload/f_auto,q_auto,w_900/v1774209559/lumina-lab/Leora/O2%20Landscape%20Sculpted%20Lamp/Photos/03.jpg';
 
 export default function HomePage({ onNavigate }) {
   const [activeDetailProduct, setActiveDetailProduct] = useState(null);
@@ -187,7 +187,7 @@ export default function HomePage({ onNavigate }) {
               <div className="aspect-[16/10] overflow-hidden bg-[#EFECE6]">
                 <img
                   src={O4_FLOW_IMG}
-                  alt="Línea Sculpted — O4 Flow"
+                  alt="Medianas y grandes — Lámpara de mesa Flujo"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   loading="lazy"
                 />
@@ -196,12 +196,12 @@ export default function HomePage({ onNavigate }) {
                 <span className="text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#888]">
                   PROTAGONISMO VISUAL
                 </span>
-                <h3 className="text-2xl font-serif-title text-[#121212]">Línea Sculpted</h3>
+                <h3 className="text-2xl font-serif-title text-[#121212]">Medianas y grandes</h3>
                 <p className="text-sm text-[#666] font-light leading-relaxed">
-                  Formato de presencia amplia para salas, consolas, aparadores y rincones principales. Referencia destacada: O4 Flow.
+                  Formato de presencia amplia para salas, consolas, aparadores y rincones principales. Referencia destacada: Lámpara de mesa Flujo.
                 </p>
                 <span className="inline-block pt-2 text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#121212] underline">
-                  Explorar Línea Sculpted →
+                  Explorar Medianas y grandes →
                 </span>
               </div>
             </a>
@@ -214,7 +214,7 @@ export default function HomePage({ onNavigate }) {
               <div className="aspect-[16/10] overflow-hidden bg-[#EFECE6]">
                 <img
                   src={O15_MINI_IMG}
-                  alt="Línea Mini — O15-S Biomorphic"
+                  alt="Línea Mini — Mini lámpara Biomórfica"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   loading="lazy"
                 />
@@ -225,7 +225,7 @@ export default function HomePage({ onNavigate }) {
                 </span>
                 <h3 className="text-2xl font-serif-title text-[#121212]">Línea Mini</h3>
                 <p className="text-sm text-[#666] font-light leading-relaxed">
-                  Escala compacta ideal para mesas de noche, repisas, escritorios y nichos. Referencia destacada: O15-S Biomorphic.
+                  Escala compacta ideal para mesas de noche, repisas, escritorios y nichos. Referencia destacada: Mini lámpara Biomórfica.
                 </p>
                 <span className="inline-block pt-2 text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#121212] underline">
                   Explorar Línea Mini →
@@ -265,7 +265,7 @@ export default function HomePage({ onNavigate }) {
             <div className="aspect-[4/3] overflow-hidden border border-white/10 bg-[#1C1C1C]">
               <img
                 src={O2_LANDSCAPE_IMG}
-                alt="O2 Landscape — Iluminación para proyectos y espacios"
+                alt="Lámpara de mesa Paisaje — Iluminación para proyectos y espacios"
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
