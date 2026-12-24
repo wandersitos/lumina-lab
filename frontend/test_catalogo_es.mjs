@@ -9,26 +9,26 @@ const __dirname = path.dirname(__filename);
 console.log('Running unit tests for 026-catalogo-es-coherencia-movil-imagenes...');
 
 const EXPECTED_LEORA = {
-  'o1-gravity-sculpted-lamp': ['Lámpara de mesa Gravedad', '17 x 17 x 16 cm'],
-  'o2-landscape-sculpted-lamp': ['Lámpara de mesa Paisaje', '17 x 17 x 16 cm'],
-  'o3-dune-sculpted-lamp': ['Lámpara de mesa Duna', '17 x 17 x 16 cm'],
-  'o4-flow-sculpted-lamp': ['Lámpara de mesa Flujo', '17 x 17 x 16 cm'],
+  'o1-gravity-sculpted-lamp': ['Lámpara de mesa Gravedad', '17 x 17 x 15,9 cm'],
+  'o2-landscape-sculpted-lamp': ['Lámpara de mesa Paisaje', '17 x 17 x 15,9 cm'],
+  'o3-dune-sculpted-lamp': ['Lámpara de mesa Duna', '16,9 x 17 x 16,1 cm'],
+  'o4-flow-sculpted-lamp': ['Lámpara de mesa Flujo', '16,9 x 17 x 16 cm'],
   'o5-wind-sculpted-lamp': ['Lámpara de mesa Viento', '17 x 17 x 16 cm'],
-  'o6-lava-sculpted-lamp': ['Lámpara de mesa Lava', '17 x 17 x 16 cm'],
-  'o7-coral-sculpted-lamp': ['Lámpara de mesa Coral', '17 x 17 x 16 cm'],
+  'o6-lava-sculpted-lamp': ['Lámpara de mesa Lava', '17 x 17 x 15,8 cm'],
+  'o7-coral-sculpted-lamp': ['Lámpara de mesa Coral', '16,8 x 17 x 15,9 cm'],
   'o8-river-sculpted-lamp': ['Lámpara de mesa Río', '17 x 17 x 16 cm'],
-  'o9-reef-sculpted-lamp': ['Lámpara de mesa Arrecife', '17 x 17 x 17 cm'],
-  'o10-growth-sculpted-lamp': ['Lámpara de mesa Brote', '17 x 17 x 16 cm'],
-  'o11-s-ocean-petals-sculpted-mini-lamp': ['Mini lámpara Pétalos de Océano', '15 x 16 x 13 cm'],
-  'o12-s-fire-sculpted-mini-lamp': ['Mini lámpara Fuego', '15 x 15 x 12 cm'],
+  'o9-reef-sculpted-lamp': ['Lámpara de mesa Arrecife', '17 x 16,9 x 16,6 cm'],
+  'o10-growth-sculpted-lamp': ['Lámpara de mesa Brote', '17 x 16,8 x 16,3 cm'],
+  'o11-s-ocean-petals-sculpted-mini-lamp': ['Mini lámpara Pétalos de Mar', '14,8 x 15,8 x 13 cm'],
+  'o12-s-fire-sculpted-mini-lamp': ['Mini lámpara Fuego', '15 x 14,5 x 12 cm'],
   'o13-s-erosion-sculpted-mini-lamp': ['Mini lámpara Erosión', '15 x 15 x 14 cm'],
-  'o14-s-plate-coral-mini-lamp': ['Mini lámpara Coral Plano', '18 x 18 x 14 cm'],
-  'o15-s-biomorphic-mini-lamp': ['Mini lámpara Biomórfica', '15 x 15 x 14 cm'],
-  'o16-s-underwater-bloom-mini-lamp': ['Mini lámpara Flor Marina', '12 x 18 x 17 cm'],
-  'o17-s-beehive-sculpted-mini-lamp': ['Mini lámpara Panal', '15 x 15 x 14 cm'],
-  'o18-s-self-organized-mini-lamp': ['Mini lámpara Armonía', '15 x 15 x 14 cm'],
-  'o19-s-frost-mini-lamp': ['Mini lámpara Escarcha', '15 x 15 x 14 cm'],
-  'o20-s-magma-mini-lamp': ['Mini lámpara Magma', '13 x 15 x 14 cm'],
+  'o14-s-plate-coral-mini-lamp': ['Mini lámpara Coral de Placa', '18 x 17,9 x 13,8 cm'],
+  'o15-s-biomorphic-mini-lamp': ['Mini lámpara Biomórfica', '14,9 x 14,9 x 13,5 cm'],
+  'o16-s-underwater-bloom-mini-lamp': ['Mini lámpara Flor Submarina', '12 x 18,1 x 17,3 cm'],
+  'o17-s-beehive-sculpted-mini-lamp': ['Mini lámpara Panal', '14,5 x 14,5 x 14,1 cm'],
+  'o18-s-self-organized-mini-lamp': ['Mini lámpara Laberinto', '15 x 14,9 x 13,9 cm'],
+  'o19-s-frost-mini-lamp': ['Mini lámpara Escarcha', '15 x 15 x 14,1 cm'],
+  'o20-s-magma-mini-lamp': ['Mini lámpara Magma', '13,3 x 14,9 x 14,1 cm'],
 };
 
 const { products, categories } = await import('./src/data/luminaProducts.js');
@@ -56,7 +56,7 @@ assert(!/brillo fr[ií]o/i.test(frost.description), 'R2: Escarcha must not menti
 assert(/c[aá]lid/i.test(frost.description), 'R2: Escarcha must describe warm light');
 
 const biomorphic = leora.find((p) => p.slug === 'o15-s-biomorphic-mini-lamp');
-assert(!/para cada pedido|genera individualmente/i.test(biomorphic.description), 'R2: Biomórfica must not contradict stock/on-demand');
+assert.strictEqual(biomorphic.inStock, false, 'R2: Biomórfica must be Bajo Demanda (inStock: false)');
 
 const wind = leora.find((p) => p.slug === 'o5-wind-sculpted-lamp');
 assert(!/mayor escala/i.test(wind.description), 'R2: Viento must not claim mayor escala');
@@ -85,8 +85,8 @@ for (const url of cloudinaryUrls) {
 // R2 & R3: ProductDetailPage.jsx envío aclarado, ficha completa, etiquetas en español y normalizador mm->cm
 const detailContent = fs.readFileSync(path.join(__dirname, 'src/pages/ProductDetailPage.jsx'), 'utf-8');
 assert(
-  detailContent.includes('IVA incluido • Envío asegurado a toda Colombia (se cotiza según tu ciudad)'),
-  'R3: ProductDetailPage must clarify shipping quote by city under price'
+  detailContent.includes('IVA incluido • Envío a toda Colombia, no incluido en el precio'),
+  'R3: ProductDetailPage must clarify shipping not included in price'
 );
 assert(detailContent.includes('Iluminación'), 'R3: Ficha Técnica must include Iluminación');
 assert(detailContent.includes('Socket y bombilla'), 'R3: Ficha Técnica must mention Socket y bombilla LED cálida');

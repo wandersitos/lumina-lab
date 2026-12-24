@@ -5,6 +5,13 @@ class Product(models.Model):
     slug = models.SlugField(max_length=200, unique=True)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=12, decimal_places=2)  # COP
+    original_price = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        verbose_name="Precio regular (COP)",
+    )
     dimensions = models.CharField(max_length=100, blank=True)
     image_url = models.URLField(max_length=500, blank=True)
     colors = models.JSONField(default=list, blank=True)

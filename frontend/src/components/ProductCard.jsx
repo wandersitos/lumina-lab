@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext.jsx';
 import { siteConfig } from '../config/site.js';
-import { buildGalleryImages, formatDimensionsToCm } from '../pages/ProductDetailPage.jsx';
+import { buildGalleryImages, computeLaunchDiscount, formatDimensionsToCm } from '../pages/ProductDetailPage.jsx';
 
 // Imagen de contingencia arquitectónica sobria
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80';
@@ -120,6 +120,14 @@ export default function ProductCard({ product, onSelectDetail }) {
     : hasPriceRange
     ? `Desde ${formatCOP(minPrice)} COP`
     : `${formatCOP(minPrice)} COP`;
+
+  const showConcretePrice = Boolean(selectedSizeOption) || !hasPriceRange;
+  const launchDiscount = showConcretePrice
+    ? computeLaunchDiscount(
+        effectivePrice,
+        product.original_price ?? product.originalPrice ?? null
+      )
+    : { hasDiscount: false, originalPrice: null, discountPercent: 0 };
 
   const handleLinkClick = (e, path) => {
     // Si el usuario hace click normal izquierdo sin Ctrl ni Cmd, prevenimos navegación completa
@@ -286,9 +294,26 @@ export default function ProductCard({ product, onSelectDetail }) {
             >
               {product.name}
             </a>
-            <span className="font-mono-tech text-sm font-semibold text-[#121212] block mt-1">
-              {displayPriceText}
-            </span>
+            <div className="mt-1 flex flex-wrap items-baseline gap-2">
+              <span className="font-mono-tech text-sm font-semibold text-[#121212]">
+                {displayPriceText}
+              </span>
+              {launchDiscount.hasDiscount && (
+                <>
+                  <span className="font-mono-tech text-xs text-[#999] line-through">
+                    {formatCOP(launchDiscount.originalPrice)}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-[#E07A5F]/15 text-[#B85035] font-mono-tech text-[10px] font-semibold">
+                    -{launchDiscount.discountPercent}%
+                  </span>
+                </>
+              )}
+            </div>
+            {launchDiscount.hasDiscount && (
+              <span className="font-mono-tech text-[10px] text-[#B85035] block mt-0.5">
+                Lanzamiento hasta el 1 de feb.
+              </span>
+            )}
           </div>
 
           {(connectionGroup || sizeOptions.length > 0) && (
