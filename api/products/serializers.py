@@ -71,6 +71,11 @@ class ProductSerializer(serializers.ModelSerializer):
                 if assignment.price_override is not None
                 else option.price
             )
+            effective_original_price = (
+                assignment.original_price_override
+                if assignment.original_price_override is not None
+                else option.original_price
+            )
             effective_dimensions = assignment.dimensions_override or option.dimensions or ''
             effective_production_time = assignment.production_time_override or option.production_time or ''
             groups_map[group.id]['options'].append({
@@ -79,6 +84,7 @@ class ProductSerializer(serializers.ModelSerializer):
                 'slug': option.slug,
                 'price_delta': effective_price_delta,
                 'effective_price': effective_price,
+                'effective_original_price': effective_original_price,
                 'effective_dimensions': effective_dimensions,
                 'effective_production_time': effective_production_time,
                 'in_stock': bool(option.in_stock and assignment.in_stock),

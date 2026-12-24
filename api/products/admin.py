@@ -65,6 +65,7 @@ class ProductOptionAssignmentInline(admin.TabularInline):
         'in_stock',
         'price_delta_override',
         'price_override',
+        'original_price_override',
         'dimensions_override',
         'production_time_override',
     )
@@ -383,6 +384,7 @@ class ProductOptionAdmin(admin.ModelAdmin):
         'in_stock',
         'price_delta',
         'price',
+        'original_price',
         'dimensions',
         'production_time',
         'order',
@@ -393,6 +395,7 @@ class ProductOptionAdmin(admin.ModelAdmin):
         'in_stock',
         'price_delta',
         'price',
+        'original_price',
         'dimensions',
         'production_time',
         'order',

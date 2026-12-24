@@ -39,6 +39,25 @@ export function computeLaunchDiscount(effectivePrice, originalPrice) {
   return { hasDiscount: true, originalPrice: orig, discountPercent };
 }
 
+export function resolveEffectiveOriginalPrice(
+  product,
+  selectedOptions = [],
+  ownPriceOption = null,
+  extraDelta = 0
+) {
+  const list = Array.isArray(selectedOptions) ? selectedOptions : [];
+  const originalPriceOption = list.find(
+    (opt) => opt && opt.effective_original_price !== null && opt.effective_original_price !== undefined
+  );
+  if (originalPriceOption) {
+    return Number(originalPriceOption.effective_original_price) + Number(extraDelta || 0);
+  }
+  if (ownPriceOption) {
+    return null;
+  }
+  return product?.original_price ?? product?.originalPrice ?? null;
+}
+
 export function resolveGalleryUrl(img, product) {
   if (!img || typeof img !== 'string') return '';
   if (img.startsWith('http')) return img;
@@ -265,9 +284,16 @@ export default function ProductDetailPage({ slug, onNavigate }) {
     ? Number(ownPriceOption.effective_price) + extraDelta
     : Number(product.price || 0) + extraDelta;
 
+  const effectiveOriginalPrice = resolveEffectiveOriginalPrice(
+    product,
+    selectedOptionsList,
+    ownPriceOption,
+    extraDelta
+  );
+
   const launchDiscount = computeLaunchDiscount(
     effectivePrice,
-    product.original_price ?? product.originalPrice ?? null
+    effectiveOriginalPrice
   );
 
   const optionDimensions = selectedOptionsList.find(

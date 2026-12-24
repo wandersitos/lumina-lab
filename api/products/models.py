@@ -105,6 +105,7 @@ class ProductOption(models.Model):
     slug = models.SlugField(max_length=100)
     price_delta = models.IntegerField(default=0, verbose_name="Variación de precio (COP)")
     price = models.IntegerField(null=True, blank=True, verbose_name="Precio propio (COP)")
+    original_price = models.IntegerField(null=True, blank=True, verbose_name="Precio regular (COP)")
     dimensions = models.CharField(max_length=100, blank=True, default='', verbose_name="Dimensiones")
     production_time = models.CharField(max_length=100, blank=True, default='', verbose_name="Tiempo de producción")
     is_visible = models.BooleanField(default=True, verbose_name="Visible")
@@ -155,6 +156,11 @@ class ProductOptionAssignment(models.Model):
         null=True,
         blank=True,
         verbose_name="Precio propio específico (COP)",
+    )
+    original_price_override = models.IntegerField(
+        null=True,
+        blank=True,
+        verbose_name="Precio regular específico (COP)",
     )
     dimensions_override = models.CharField(
         max_length=100,
