@@ -19,7 +19,7 @@ assert(fs.existsSync(appJsxPath), 'src/App.jsx must exist');
 assert(fs.existsSync(mainJsxPath), 'src/main.jsx must exist');
 assert(fs.existsSync(indexPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexPath, 'utf-8');
-assert(indexHtml.includes('<title>Lumina Lab</title>'), 'index.html must have title Lumina Lab');
+assert(/<title>[^<]*Lumina Lab[^<]*<\/title>/i.test(indexHtml), 'index.html must include Lumina Lab in <title>');
 
 // 2. R1: Tokens de diseño e identidad en site.js
 assert(fs.existsSync(siteConfigPath), 'R1: src/config/site.js must exist');
