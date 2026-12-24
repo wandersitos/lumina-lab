@@ -26,6 +26,19 @@ export function formatDimensionsToCm(rawDimensions) {
     .replace(/\bmm\b/gi, 'cm');
 }
 
+export function computeLaunchDiscount(effectivePrice, originalPrice) {
+  const eff = Number(effectivePrice);
+  const orig = originalPrice !== null && originalPrice !== undefined ? Number(originalPrice) : 0;
+  if (!Number.isFinite(eff) || !Number.isFinite(orig) || orig <= eff || orig <= 0) {
+    return { hasDiscount: false, originalPrice: null, discountPercent: 0 };
+  }
+  const discountPercent = Math.round(((orig - eff) / orig) * 100);
+  if (discountPercent <= 0) {
+    return { hasDiscount: false, originalPrice: null, discountPercent: 0 };
+  }
+  return { hasDiscount: true, originalPrice: orig, discountPercent };
+}
+
 export function resolveGalleryUrl(img, product) {
   if (!img || typeof img !== 'string') return '';
   if (img.startsWith('http')) return img;
@@ -252,6 +265,11 @@ export default function ProductDetailPage({ slug, onNavigate }) {
     ? Number(ownPriceOption.effective_price) + extraDelta
     : Number(product.price || 0) + extraDelta;
 
+  const launchDiscount = computeLaunchDiscount(
+    effectivePrice,
+    product.original_price ?? product.originalPrice ?? null
+  );
+
   const optionDimensions = selectedOptionsList.find(
     (opt) => opt.effective_dimensions
   )?.effective_dimensions;
@@ -454,17 +472,34 @@ export default function ProductDetailPage({ slug, onNavigate }) {
             {/* Cabecera Editorial */}
             <div className="space-y-2">
               <span className="text-[11px] font-mono-tech uppercase tracking-[0.25em] text-[#888] block">
-                {product.collection ? `Colección ${product.collection.toUpperCase()}` : 'Edición 3D'} • {categoryLabel}
+                {product.collection ? `Colección ${product.collection.toUpperCase()}` : 'Colección Lumina'} • {categoryLabel}
               </span>
               <h1 className="text-3xl sm:text-4xl font-serif-title font-medium text-[#121212] leading-tight">
                 {product.name}
               </h1>
-              <div className="pt-2">
-                <span className="text-2xl sm:text-3xl font-mono-tech font-bold text-[#121212]">
-                  {formatCOP(effectivePrice)} COP
-                </span>
-                <span className="text-xs font-mono-tech text-[#888] block mt-0.5">
-                  IVA incluido • Envío asegurado a toda Colombia (se cotiza según tu ciudad)
+              <div className="pt-2 space-y-1">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <span className="text-2xl sm:text-3xl font-mono-tech font-bold text-[#121212]">
+                    {formatCOP(effectivePrice)} COP
+                  </span>
+                  {launchDiscount.hasDiscount && (
+                    <>
+                      <span className="text-base sm:text-lg font-mono-tech text-[#999] line-through">
+                        {formatCOP(launchDiscount.originalPrice)} COP
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-[#E07A5F]/15 text-[#B85035] text-xs font-mono-tech font-semibold">
+                        -{launchDiscount.discountPercent}%
+                      </span>
+                    </>
+                  )}
+                </div>
+                {launchDiscount.hasDiscount && (
+                  <span className="text-xs font-mono-tech font-medium text-[#B85035] block">
+                    Precio de lanzamiento hasta el 1 de febrero
+                  </span>
+                )}
+                <span className="text-xs font-mono-tech text-[#888] block">
+                  IVA incluido • Envío a toda Colombia, no incluido en el precio
                 </span>
               </div>
             </div>
@@ -632,16 +667,16 @@ export default function ProductDetailPage({ slug, onNavigate }) {
             {/* Píldoras de Confianza */}
             <div className="p-4 bg-white border border-[#E8E6E1] rounded-lg space-y-2 text-xs font-mono-tech text-[#555]">
               <div className="flex items-center gap-2">
-                <span>🌱</span>
-                <span><strong>Filamento sostenible:</strong> Biopolímero derivado de recursos vegetales renovables.</span>
-              </div>
-              <div className="flex items-center gap-2">
                 <span>💡</span>
-                <span><strong>Luz incluida:</strong> Bombillo LED cálido de alta eficiencia energética listo para usar.</span>
+                <span><strong>Luz incluida:</strong> Socket con cable y bombilla LED de luz cálida incluidos, lista para conectar.</span>
               </div>
               <div className="flex items-center gap-2">
                 <span>📦</span>
-                <span><strong>Envío protegido:</strong> Empaque amortiguado contra impactos a nivel nacional.</span>
+                <span><strong>Envío a toda Colombia:</strong> Empaque protegido a nivel nacional; envío no incluido en el precio.</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span>✨</span>
+                <span><strong>Precio de lanzamiento:</strong> Vigente hasta el 1 de febrero.</span>
               </div>
             </div>
 

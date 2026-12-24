@@ -72,7 +72,7 @@ class ProductOptionAssignmentInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('foto_portada', 'name', 'slug', 'price', 'dimensions', 'is_active', 'created_at')
+    list_display = ('foto_portada', 'name', 'slug', 'price', 'original_price', 'dimensions', 'is_active', 'created_at')
     list_filter = ('collection', 'category', 'in_stock', 'is_active')
     search_fields = ('name', 'description', 'slug')
     prepopulated_fields = {'slug': ('name',)}
@@ -83,6 +83,7 @@ class ProductAdmin(admin.ModelAdmin):
         'name',
         'slug',
         'price',
+        'original_price',
         'collection',
         'category',
         'in_stock',

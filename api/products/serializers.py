@@ -3,6 +3,7 @@ from .models import Product
 
 class ProductSerializer(serializers.ModelSerializer):
     price = serializers.IntegerField()
+    original_price = serializers.SerializerMethodField()
     option_groups = serializers.SerializerMethodField()
 
     class Meta:
@@ -13,6 +14,7 @@ class ProductSerializer(serializers.ModelSerializer):
             'slug',
             'description',
             'price',
+            'original_price',
             'dimensions',
             'image_url',
             'colors',
@@ -26,6 +28,11 @@ class ProductSerializer(serializers.ModelSerializer):
             'material',
             'option_groups',
         ]
+
+    def get_original_price(self, obj):
+        if obj.original_price is None:
+            return None
+        return int(obj.original_price)
 
     def get_option_groups(self, obj):
         assignments = list(obj.option_assignments.all())
