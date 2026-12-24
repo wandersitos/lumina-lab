@@ -180,18 +180,18 @@ assert(Array.isArray(luminaProducts) && luminaProducts.length >= 35, 'R3 (009): 
 // Validar lámparas emblemáticas de Leora
 const o1Gravity = luminaProducts.find(p => p.slug === 'o1-gravity-sculpted-lamp');
 assert(o1Gravity, 'R3 (009): O1 Gravity Sculpted Lamp must exist in catalog');
-assert.strictEqual(o1Gravity.price, 150000, 'R3 (009): O1 Gravity price must be 150.000 COP');
+assert.strictEqual(o1Gravity.price, 160000, 'R1 (028): O1 Gravity launch price must be 160.000 COP');
 assert.strictEqual(o1Gravity.category, 'Sculpted', 'R3 (009): O1 Gravity category must be Sculpted');
 assert.strictEqual(o1Gravity.collection, 'leora', 'R3 (009): O1 Gravity collection must be leora');
 
 const o11Ocean = luminaProducts.find(p => p.slug === 'o11-s-ocean-petals-sculpted-mini-lamp');
 assert(o11Ocean, 'R3 (009): O11-S Ocean Petals Mini Lamp must exist');
-assert.strictEqual(o11Ocean.price, 150000, 'R3 (009): O11-S price must be 150.000 COP');
+assert.strictEqual(o11Ocean.price, 160000, 'R1 (028): O11-S launch price must be 160.000 COP');
 assert.strictEqual(o11Ocean.category, 'Mini', 'R3 (009): O11-S category must be Mini');
 
 const o12Fire = luminaProducts.find(p => p.slug === 'o12-s-fire-sculpted-mini-lamp');
 assert(o12Fire, 'R3 (009): O12-S Fire Mini Lamp must exist');
-assert.strictEqual(o12Fire.price, 125000, 'R3 (009): O12-S price must be 125.000 COP');
+assert.strictEqual(o12Fire.price, 140000, 'R1 (028): O12-S launch price must be 140.000 COP');
 
 // Validar productos Kumo
 const baseArch = luminaProducts.find(p => p.slug === 'base-arch');
